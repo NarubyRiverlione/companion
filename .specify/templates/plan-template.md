@@ -29,9 +29,27 @@
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-[Gates determined based on constitution file]
+The following gates are enforced from the repository constitution and MUST be
+verified before Phase 0 may begin:
+
+- Language: Project source for this feature MUST be TypeScript. `tsconfig.json`
+  MUST enable `strict` mode and `noImplicitAny`.
+- No use of the `any` type is allowed in committed TypeScript files. Any
+  exception MUST be documented in the PR and approved by maintainers.
+- Linting: ESLint (TypeScript-aware) MUST pass with the repository rules. PRs
+  must include the lint output or CI passing status.
+- Formatting: Prettier configuration MUST be applied (2 spaces, no semicolons).
+- Tests: Unit tests for library logic and integration/contract tests for
+  cross-module behaviour MUST exist for all non-trivial features. Tests MUST
+  pass in CI.
+- CI / Local Hooks: Linter and tests MUST be runnable locally and included in
+  CI checks / pre-commit hooks.
+
+When generating a plan from this template, replace or confirm each gate with
+concrete file paths and commands (e.g., `npm run lint`, `pnpm test`) for the
+feature.
 
 ## Project Structure
 
@@ -48,6 +66,7 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
+
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
   for this feature. Delete unused options and expand the chosen structure with
@@ -96,9 +115,9 @@ directories captured above]
 
 ## Complexity Tracking
 
-*Fill ONLY if Constitution Check has violations that must be justified*
+_Fill ONLY if Constitution Check has violations that must be justified_
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| Violation                  | Why Needed         | Simpler Alternative Rejected Because |
+| -------------------------- | ------------------ | ------------------------------------ |
+| [e.g., 4th project]        | [current need]     | [why 3 projects insufficient]        |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient]  |
