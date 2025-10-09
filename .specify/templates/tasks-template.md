@@ -24,7 +24,13 @@ description: "Task list template for feature implementation"
      - TXXX: Add coverage script in package.json (e.g., `coverage:check`).
      - TXXX: Ensure CI job `coverage` runs `npm run coverage:check` and fails
        when coverage < 90%.
---> 
+-->
+<!-- Vitest & API test guidance:
+     - TXXX: Add Vitest setup tasks and ensure test scripts are present in
+       package.json (e.g., `test`, `test:unit`, `test:integration`).
+     - TXXX: If the feature includes HTTP APIs, add `.http` file(s) under
+       `tests/http/` and include a task to execute them in CI.
+-->
 
 - Include exact file paths in descriptions
 

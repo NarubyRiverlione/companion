@@ -1,13 +1,13 @@
 <!--
 Sync Impact Report
 
-Version change: 0.1.0 -> 0.2.0
+Version change: 0.2.0 -> 0.3.0
 
 Modified principles:
-- III. Test-First (replaced) -> III. Regression-Anchored Testing
+- III. Regression-Anchored Testing (clarified: mandated runner + API test artifacts)
 
 Added sections:
-- Coverage & Regression Testing Requirements
+- Test runner and API test file requirements
 
 Removed sections:
 - None
@@ -55,15 +55,30 @@ expected behaviour and protect against future regressions. For non-trivial
 work the author MUST include unit tests for logic and integration/contract
 tests for cross-module or external interactions.
 
-Additionally, the project has a coverage objective: the codebase SHOULD aim
-for at least 90% line coverage. A coverage check script MUST be present and
-documented (for example `npm run coverage:check`), and CI MUST fail the build
-if coverage falls below the threshold for changed modules or the repo-wide
-gate (as configured in CI).
+Testing runner: Vitest
+
+The official test runner for the repository is Vitest. All test suites (unit,
+integration, contract) MUST be runnable via Vitest. Use Vitest's coverage
+integration to produce coverage reports consumed by the coverage check script.
+
+API tests: .http files
+
+If a feature exposes HTTP APIs, the implementer MUST include a `.http` file
+(or files) alongside the tests (convention: `tests/http/*.http` or
+`tests/api/*.http`) that defines the requests used to validate the API. CI
+must run these API tests (via a suitable runner invoked from the test script)
+and include their results in the test reporting.
+
+Coverage requirement
+
+The project has a coverage objective: the codebase SHOULD aim for at least
+90% line coverage. A coverage check script MUST be present and documented
+(for example `npm run coverage:check`), and CI MUST fail the build if coverage
+falls below the configured threshold for changed modules or the repo-wide gate.
 
 Rationale: Regression tests provide practical protection for existing behaviour
 without mandating TDD workflow. Requiring a coverage gate encourages test
-thoroughness and prevents silent test regressions.
+thoroughness and prevents silent regressions.
 
 ### IV. Integration & Contract Testing
 
@@ -94,10 +109,17 @@ The repository adopts the following constraints and tooling standards:
 - Linting: ESLint (latest stable) with TypeScript-aware rules is REQUIRED. A
   lint rule must forbid `any` and enforce the project's style rules.
 - Formatting: Prettier configured with 2 spaces and no semicolons (semi: false).
+- Testing runner: Vitest is the required test runner. All test scripts and CI
+  jobs MUST run Vitest for unit and integration tests.
+- API tests: If the project exposes HTTP APIs, `.http` files MUST be provided
+  in the repo (convention: `tests/http/*.http` or `tests/api/*.http`) that
+  define API requests used by API tests. CI MUST include a step to execute
+  these `.http` files and fail the build on API test failures.
 - Coverage: A coverage measurement and enforcement script MUST be present
-  (e.g., `npm run coverage:check`). The repository's CI MUST include a
-  coverage gate that enforces a minimum of 90% (repo-wide) or a defined
-  per-module threshold for changed modules.
+  (e.g., `npm run coverage:check`) and must use Vitest's coverage output or a
+  compatible reporter. The repository's CI MUST include a coverage gate that
+  enforces a minimum of 90% (repo-wide) or a defined per-module threshold for
+  changed modules.
 - CI / Local Hooks: Linter, coverage check, and tests MUST run in CI and via
   pre-commit hooks where practical.
 
@@ -124,4 +146,4 @@ Versioning policy for the constitution and governance documents:
 - MINOR: New principle/section added or materially expanded guidance.
 - PATCH: Clarifications, wording, typo fixes, and non-semantic refinements.
 
-**Version**: 0.2.0 | **Ratified**: TODO(RATIFICATION_DATE): provide original adoption date | **Last Amended**: 2025-10-09
+**Version**: 0.3.0 | **Ratified**: TODO(RATIFICATION_DATE): provide original adoption date | **Last Amended**: 2025-10-09
