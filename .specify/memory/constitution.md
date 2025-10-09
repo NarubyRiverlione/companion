@@ -1,10 +1,10 @@
 <!--
-Sync Impact Report
+Sync Impact Report (validation run: 2025-10-09)
 
 Version change: 0.2.0 -> 0.3.0
 
 Modified principles:
-- III. Regression-Anchored Testing (clarified: mandated runner + API test artifacts)
+- III. Regression-Anchored Testing (clarified: mandated runner Vitest + API `.http` artifacts)
 
 Added sections:
 - Test runner and API test file requirements
@@ -12,15 +12,24 @@ Added sections:
 Removed sections:
 - None
 
-Templates requiring updates:
-- ✅ .specify/templates/plan-template.md (Constitution Check updated)
-- ✅ .specify/templates/spec-template.md (coverage & regression guidance added)
-- ✅ .specify/templates/tasks-template.md (coverage & tasks guidance added)
-- ⚠ .specify/templates/commands/*.md (some command files may need review)
+Templates updated (status):
+- ✅ .specify/templates/plan-template.md — Constitution Check and Vitest/.http guidance added
+- ✅ .specify/templates/spec-template.md — Coverage and Vitest/.http guidance added
+- ✅ .specify/templates/tasks-template.md — Coverage, Vitest, and API test task guidance added
+- ⚠ .specify/templates/commands/*.md — Not all command files were present; review remaining command docs for agent-specific references
 
-Follow-up TODOs:
-- TODO(RATIFICATION_DATE): ratification date unknown; please provide original adoption date.
-- ⚠ Verify CI wiring and add a coverage check job (e.g., `npm run coverage:check`).
+Validation results and notes:
+- No unexplained bracket tokens remain in ` .specify/memory/constitution.md` except intentional TODO markers.
+- Deferred placeholder: `TODO(RATIFICATION_DATE)` remains — please supply the original ratification date (ISO YYYY-MM-DD) or confirm adoption date to finalize.
+- No `package.json` detected at repository root during earlier checks; therefore lint/test/tooling installation and execution are deferred until toolchain initialization.
+- Coverage gate requirement documented; CI wiring and `coverage:check` job still required to be added to CI pipelines.
+
+Follow-up actions (recommended):
+1. Provide `RATIFICATION_DATE` to finalize the constitution header.
+2. Initialize Node/TypeScript tooling (create `package.json`, `tsconfig.json`) and install dev dependencies (Vitest, ESLint, Prettier, coverage tool) so the coverage and lint gates can be enforced.
+3. Add CI job `coverage` to run `npm run coverage:check` and fail builds when coverage < 90%.
+4. Review `.specify/templates/commands/*.md` files and replace any agent-specific names or references if present.
+
 -->
 
 # companion Constitution
