@@ -47,6 +47,11 @@ verified before Phase 0 may begin:
 - CI / Local Hooks: Linter and tests MUST be runnable locally and included in
   CI checks / pre-commit hooks.
 
+- Coverage: A coverage measurement and enforcement script MUST be present
+  (for example `npm run coverage:check`). Plans SHOULD state the command(s)
+  to run coverage and the threshold (project default is 90%). CI MUST include
+  a coverage gate for the feature or repository as appropriate.
+
 When generating a plan from this template, replace or confirm each gate with
 concrete file paths and commands (e.g., `npm run lint`, `pnpm test`) for the
 feature.

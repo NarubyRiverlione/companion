@@ -117,3 +117,8 @@ _Example of marking unclear requirements:_
 <!-- Guidance: Replace bracketed placeholders above when creating a concrete spec.
   Ensure tests and TypeScript typings are specified to satisfy project
   constitution gates (see .specify/memory/constitution.md). -->
+
+<!-- Coverage guidance: Specify required regression tests and the coverage
+  expectations for this feature. The repository default gate is 90% line
+  coverage; if feature-scoped thresholds are used, document the command to
+  check coverage (e.g., `npm run coverage:check -- --file=src/foo`) -->

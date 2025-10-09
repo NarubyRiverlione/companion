@@ -19,6 +19,13 @@ description: "Task list template for feature implementation"
      [framework], [endpoint] with concrete values. Ensure tasks for linting,
      type checking, and tests are included to satisfy the constitution gates. -->
 
+<!-- Coverage guidance: Add tasks to run coverage measurement and enforce the
+     coverage gate. Example tasks:
+     - TXXX: Add coverage script in package.json (e.g., `coverage:check`).
+     - TXXX: Ensure CI job `coverage` runs `npm run coverage:check` and fails
+       when coverage < 90%.
+--> 
+
 - Include exact file paths in descriptions
 
 ## Path Conventions

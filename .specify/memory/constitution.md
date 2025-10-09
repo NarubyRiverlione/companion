@@ -1,31 +1,26 @@
 <!--
 Sync Impact Report
 
-Version change: UNSET -> 0.1.0
+Version change: 0.1.0 -> 0.2.0
 
 Modified principles:
-- (new) I. TypeScript First
-- (new) II. Library-First & Modular Code
-- (new) III. Test-First (NON-NEGOTIABLE)
-- (new) IV. Integration & Contract Testing
-- (new) V. Observability, Versioning & Simplicity
+- III. Test-First (replaced) -> III. Regression-Anchored Testing
 
 Added sections:
-- Technology & Tooling Constraints
-- Development Workflow
+- Coverage & Regression Testing Requirements
 
 Removed sections:
-- None (template -> concrete)
+- None
 
 Templates requiring updates:
 - ✅ .specify/templates/plan-template.md (Constitution Check updated)
-- ⚠ .specify/templates/spec-template.md (review for constraints)
-- ⚠ .specify/templates/tasks-template.md (review for task categories)
-- ⚠ .specify/templates/commands/*.md (some command files missing or need review)
+- ✅ .specify/templates/spec-template.md (coverage & regression guidance added)
+- ✅ .specify/templates/tasks-template.md (coverage & tasks guidance added)
+- ⚠ .specify/templates/commands/*.md (some command files may need review)
 
 Follow-up TODOs:
 - TODO(RATIFICATION_DATE): ratification date unknown; please provide original adoption date.
-- ⚠ Check for a runtime README.md and CI configs to ensure pre-commit/CI lint & test gates are wired.
+- ⚠ Verify CI wiring and add a coverage check job (e.g., `npm run coverage:check`).
 -->
 
 # companion Constitution
@@ -52,15 +47,23 @@ without clear reuse rationale MUST be rejected in review.
 
 Rationale: Modularity improves reuse, testing, and incremental delivery.
 
-### III. Test-First (NON-NEGOTIABLE)
+### III. Regression-Anchored Testing
 
-Tests MUST be written before implementation for all non-trivial behavior (TDD).
-Every significant change MUST include tests demonstrating the desired
-behaviour. Unit tests are required for library logic; contract and integration
-tests are required for cross-module or external interactions.
+This repository is NOT a strict TDD project. Instead, every feature or
+behavioural change MUST be anchored by regression tests that demonstrate the
+expected behaviour and protect against future regressions. For non-trivial
+work the author MUST include unit tests for logic and integration/contract
+tests for cross-module or external interactions.
 
-Rationale: Tests define expected behaviour, reduce regressions, and serve as
-living documentation.
+Additionally, the project has a coverage objective: the codebase SHOULD aim
+for at least 90% line coverage. A coverage check script MUST be present and
+documented (for example `npm run coverage:check`), and CI MUST fail the build
+if coverage falls below the threshold for changed modules or the repo-wide
+gate (as configured in CI).
+
+Rationale: Regression tests provide practical protection for existing behaviour
+without mandating TDD workflow. Requiring a coverage gate encourages test
+thoroughness and prevents silent test regressions.
 
 ### IV. Integration & Contract Testing
 
@@ -91,7 +94,12 @@ The repository adopts the following constraints and tooling standards:
 - Linting: ESLint (latest stable) with TypeScript-aware rules is REQUIRED. A
   lint rule must forbid `any` and enforce the project's style rules.
 - Formatting: Prettier configured with 2 spaces and no semicolons (semi: false).
-- CI / Local Hooks: Linter and tests MUST run in CI and via pre-commit hooks.
+- Coverage: A coverage measurement and enforcement script MUST be present
+  (e.g., `npm run coverage:check`). The repository's CI MUST include a
+  coverage gate that enforces a minimum of 90% (repo-wide) or a defined
+  per-module threshold for changed modules.
+- CI / Local Hooks: Linter, coverage check, and tests MUST run in CI and via
+  pre-commit hooks where practical.
 
 ## Development Workflow
 
@@ -116,4 +124,4 @@ Versioning policy for the constitution and governance documents:
 - MINOR: New principle/section added or materially expanded guidance.
 - PATCH: Clarifications, wording, typo fixes, and non-semantic refinements.
 
-**Version**: 0.1.0 | **Ratified**: TODO(RATIFICATION_DATE): provide original adoption date | **Last Amended**: 2025-10-09
+**Version**: 0.2.0 | **Ratified**: TODO(RATIFICATION_DATE): provide original adoption date | **Last Amended**: 2025-10-09
