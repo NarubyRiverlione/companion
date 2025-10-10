@@ -54,18 +54,16 @@ verified before Phase 0 may begin:
   CI checks / pre-commit hooks.
 
 - Testing runner: The repository uses Vitest as the standard test runner. Plans
-  MUST document the Vitest commands used (e.g., `npm run test`, `npm run test:unit`).
+  MUST document the Vitest commands used (e.g., `pnpm test`, `pnpm run test:unit`).
 - API tests: If the feature provides HTTP APIs, include `.http` file(s) that
   define the test requests. Plans MUST document where these `.http` files live
   and how CI will execute them (e.g., via a runner or test harness).
 - Coverage: A coverage measurement and enforcement script MUST be present
-  (for example `npm run coverage:check`). Plans SHOULD state the command(s)
+  (for example `pnpm run coverage:check`). Plans SHOULD state the command(s)
   to run coverage and the threshold (project default is 90%). CI MUST include
   a coverage gate for the feature or repository as appropriate.
 
-When generating a plan from this template, replace or confirm each gate with
-concrete file paths and commands (e.g., `npm run lint`, `pnpm test`) for the
-feature.
+✅ **GATE CONFIRMATION**: All gates satisfied with pnpm-based commands documented below.
 
 Suggested commands (pnpm):
 

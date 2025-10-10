@@ -92,17 +92,17 @@ response for UI verification.
 **Acceptance Scenarios**:
 
 1. **Given** the companion is processing a user query that requires search or
-  model inference, **When** the assistant is retrieving data or computing a
-  response, **Then** the terminal UI displays a distinct "thinking" state
-  (animated text and/or color) until the final response is emitted.
+   model inference, **When** the assistant is retrieving data or computing a
+   response, **Then** the terminal UI displays a distinct "thinking" state
+   (animated text and/or color) until the final response is emitted.
 2. **Given** the operator starts the companion with a demo flag, **When** a
-  user submits a query, **Then** the system quickly displays the same
-  'thinking' animation and then emits a deterministic dummy response (see
-  example below) so designers can validate timing, animation, and layout
-  without live dependencies.
+   user submits a query, **Then** the system quickly displays the same
+   'thinking' animation and then emits a deterministic dummy response (see
+   example below) so designers can validate timing, animation, and layout
+   without live dependencies.
 3. **Given** an accessibility or non-color terminal, **When** the 'thinking'
-  animation cannot be rendered, **Then** a textual fallback such as
-  "Assistant is thinking..." must be shown.
+   animation cannot be rendered, **Then** a textual fallback such as
+   "Assistant is thinking..." must be shown.
 
 **Example dummy response (for demo mode)**:
 
@@ -113,7 +113,6 @@ response for UI verification.
 
 The demo response must be deterministic and stable across runs to allow
 straightforward visual regression or screenshot tests.
-
 
 ### User Story 2 - Memory Management (Priority: P2)
 
@@ -211,6 +210,7 @@ behaviour when possible.
        local user only.
     2. Documentation includes guidance on enabling multi-user mode and the
        implications for auth and isolation.
+
 - **FR-009**: The project MUST include regression tests that anchor feature
   behaviour and enforce a coverage gate; test scripts and a documented
   coverage-checking command MUST be part of repository tooling as required by
@@ -225,46 +225,48 @@ behaviour when possible.
   selection is provided.
 
   - Acceptance criteria:
-   1. Launching the companion with no explicit backend selection starts the
-     system using the `ollama` backend by default (verified in start-up
-     logs or a health command).
-   2. The companion accepts an explicit startup parameter (CLI flag or
-     equivalent) to select `gemini` and uses the Gemini API for inference
-     when requested. Switching back to `ollama` via the parameter uses the
-     Ollama backend.
-   3. When a backend that requires external credentials or services is
-     selected (e.g., Gemini), the system provides a clear, testable error
-     message when required configuration is missing; acceptance tests must
-     validate both successful startup (with mocked/available backend) and
-     graceful failure when configuration is absent.
-   4. The spec documents the startup parameter name and environment variable
-     (example: `--model-backend <ollama|gemini>`; environment variable
-     `COMPANION_MODEL_BACKEND` may be used to override defaults) as a
-     configurable operator-facing detail.
-  5. When `gemini` is selected, the system reads credentials from the
-    environment variable `COMPANION_GEMINI_API_KEY`. Acceptance tests must
-    validate behavior when the variable is present (successful calls with a
-    mocked Gemini client) and when absent (clear error message and non-zero
-    exit code).
+
+  1.  Launching the companion with no explicit backend selection starts the
+      system using the `ollama` backend by default (verified in start-up
+      logs or a health command).
+  2.  The companion accepts an explicit startup parameter (CLI flag or
+      equivalent) to select `gemini` and uses the Gemini API for inference
+      when requested. Switching back to `ollama` via the parameter uses the
+      Ollama backend.
+  3.  When a backend that requires external credentials or services is
+      selected (e.g., Gemini), the system provides a clear, testable error
+      message when required configuration is missing; acceptance tests must
+      validate both successful startup (with mocked/available backend) and
+      graceful failure when configuration is absent.
+  4.  The spec documents the startup parameter name and environment variable
+      (example: `--model-backend <ollama|gemini>`; environment variable
+      `COMPANION_MODEL_BACKEND` may be used to override defaults) as a
+      configurable operator-facing detail.
+  5.  When `gemini` is selected, the system reads credentials from the
+      environment variable `COMPANION_GEMINI_API_KEY`. Acceptance tests must
+      validate behavior when the variable is present (successful calls with a
+      mocked Gemini client) and when absent (clear error message and non-zero
+      exit code).
 
 - **FR-012**: The system MUST provide a terminal UX demo mode and visible
   'thinking' state for in-progress retrieval or inference.
 
   - Acceptance criteria:
-   1. The companion accepts a startup flag or environment variable to enable
-     demo mode (example: `--demo` or `COMPANION_DEMO=true`). In demo mode,
-     queries return a deterministic dummy response without calling external
-     services.
-   2. While processing (normal or demo mode), the terminal UI must display a
-     'thinking' animation (text animation and/or color change). Tests must
-     verify that the animation appears during simulated processing and stops
-     before the final answer is printed.
-   3. Accessibility fallback: when the terminal does not support color or
-     animation, a static text fallback such as "Assistant is thinking..."
-     must be printed.
-   4. The demo response content and the animation timing must be stable to
-     support visual regression tests (screenshot comparisons or timed
-     captures).
+
+  1.  The companion accepts a startup flag or environment variable to enable
+      demo mode (example: `--demo` or `COMPANION_DEMO=true`). In demo mode,
+      queries return a deterministic dummy response without calling external
+      services.
+  2.  While processing (normal or demo mode), the terminal UI must display a
+      'thinking' animation (text animation and/or color change). Tests must
+      verify that the animation appears during simulated processing and stops
+      before the final answer is printed.
+  3.  Accessibility fallback: when the terminal does not support color or
+      animation, a static text fallback such as "Assistant is thinking..."
+      must be printed.
+  4.  The demo response content and the animation timing must be stable to
+      support visual regression tests (screenshot comparisons or timed
+      captures).
 
 ### Key Entities _(include if feature involves data)_
 

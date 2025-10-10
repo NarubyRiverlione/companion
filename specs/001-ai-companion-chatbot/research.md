@@ -37,6 +37,7 @@ spec requires an accessibility fallback, so color/animation must not be the
 only signal.
 
 Alternatives considered:
+
 - `enquirer`: powerful, but `@inquirer/prompts` is requested and sufficient.
 - `ora` for spinners: useful, but a simple text animation or timed prints are
-	adequate for the demo harness.
+  adequate for the demo harness.
