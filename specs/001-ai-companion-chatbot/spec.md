@@ -72,6 +72,49 @@ an internet search, and stores memory entries when requested.
 
 ---
 
+### User Story 4 - Terminal UX & Demo Mode (Priority: P1)
+
+A user (developer or product designer) wants to validate the conversational
+UX in a terminal environment, including how the assistant indicates it is
+thinking or retrieving live data. The assistant must provide a deterministic
+demo mode that returns a dummy answer to aid visual verification of animations
+and timing.
+
+**Why this priority**: UX clarity in a terminal is critical for user trust and
+for design sign-off; a demo mode prevents dependence on live backends for UX
+checks.
+
+**Independent Test**: Start the companion in demo mode and in normal mode with
+mocked network/search. Verify the visual 'thinking' state appears during
+inference/retrieval, and that demo mode produces the deterministic dummy
+response for UI verification.
+
+**Acceptance Scenarios**:
+
+1. **Given** the companion is processing a user query that requires search or
+  model inference, **When** the assistant is retrieving data or computing a
+  response, **Then** the terminal UI displays a distinct "thinking" state
+  (animated text and/or color) until the final response is emitted.
+2. **Given** the operator starts the companion with a demo flag, **When** a
+  user submits a query, **Then** the system quickly displays the same
+  'thinking' animation and then emits a deterministic dummy response (see
+  example below) so designers can validate timing, animation, and layout
+  without live dependencies.
+3. **Given** an accessibility or non-color terminal, **When** the 'thinking'
+  animation cannot be rendered, **Then** a textual fallback such as
+  "Assistant is thinking..." must be shown.
+
+**Example dummy response (for demo mode)**:
+
+> [thinking animation shown here]
+>
+> Assistant: (demo) The quick brown fox example: I would search the web for
+> recent articles and return the top 3 sources with summaries.
+
+The demo response must be deterministic and stable across runs to allow
+straightforward visual regression or screenshot tests.
+
+
 ### User Story 2 - Memory Management (Priority: P2)
 
 The user can inspect, update, and delete long-term memory entries via
@@ -203,6 +246,25 @@ behaviour when possible.
     validate behavior when the variable is present (successful calls with a
     mocked Gemini client) and when absent (clear error message and non-zero
     exit code).
+
+- **FR-012**: The system MUST provide a terminal UX demo mode and visible
+  'thinking' state for in-progress retrieval or inference.
+
+  - Acceptance criteria:
+   1. The companion accepts a startup flag or environment variable to enable
+     demo mode (example: `--demo` or `COMPANION_DEMO=true`). In demo mode,
+     queries return a deterministic dummy response without calling external
+     services.
+   2. While processing (normal or demo mode), the terminal UI must display a
+     'thinking' animation (text animation and/or color change). Tests must
+     verify that the animation appears during simulated processing and stops
+     before the final answer is printed.
+   3. Accessibility fallback: when the terminal does not support color or
+     animation, a static text fallback such as "Assistant is thinking..."
+     must be printed.
+   4. The demo response content and the animation timing must be stable to
+     support visual regression tests (screenshot comparisons or timed
+     captures).
 
 ### Key Entities _(include if feature involves data)_
 
