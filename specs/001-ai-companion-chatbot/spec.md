@@ -195,10 +195,25 @@ behaviour when possible.
   system MUST allow operators to configure a curated list of preferred/vetted
   sources which the ranking algorithm can boost.
 
+  **Source vetting criteria**: Vetted sources are defined as domains that meet
+  at least one of: (a) recognized news organizations with editorial standards,
+  (b) government or academic institutions (.gov, .edu domains), (c) established
+  technical documentation sites (e.g., official API docs), or (d) manually
+  approved domains added by operators.
+
+  **Ranking algorithm**: When multiple sources contain relevant information,
+  the system ranks them by: (1) vetted sources receive +2 relevance boost,
+  (2) more recent content (within 30 days) receives +1 boost, (3) exact query
+  term matches receive +1 boost. The top 1-3 highest-scored sources are
+  selected for citation.
+
   - Acceptance criteria:
     1. Web-derived answers include 1–3 source citations with URLs.
     2. System configuration allows adding/removing curated sources and tests
        demonstrate that curated sources are ranked higher when present.
+    3. When both vetted and non-vetted sources contain similar information,
+       vetted sources appear in the top 3 citations at least 80% of the time
+       in automated tests (measured across 50 test queries).
 
 - **FR-008**: The system MUST define user identity model for memory scoping.
   Default: single-user local deployment (memory scoped to local installation

@@ -72,6 +72,8 @@ Suggested commands (pnpm):
 - Format: `pnpm run format` (Prettier)
 - Test: `pnpm test` (Vitest)
 - Coverage check: `pnpm run coverage:check` (script to enforce >=90% coverage)
+- E2E UX tests: `pnpm run test:e2e` (scripted scenarios and programmatic harness)
+- UX validation: `pnpm run test:ux` (animation timing and terminal compatibility)
 
 ## Project Structure
 
@@ -89,51 +91,38 @@ specs/[###-feature]/
 
 ### Source Code (repository root)
 
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+**Structure Decision**: Single project structure selected for this CLI-focused TypeScript application.
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── models/      # Data model classes (UserProfile, MemoryEntry, etc.)
+├── services/    # Business logic services (storage, search, model backends)
+├── cli/         # CLI entry point and command handling
+└── lib/         # Shared utilities and helpers
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── unit/        # Unit tests for individual modules
+├── integration/ # Cross-module and external service tests
+├── e2e/         # End-to-end UX tests with scripted scenarios and programmatic harness
+├── contract/    # Contract tests for public interfaces
+└── http/        # HTTP API tests (.http files) if APIs are implemented
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+This structure supports the TypeScript + pnpm + Vitest toolchain and enables
+independent testing of user stories as specified in tasks.md.
+
+## Testing Strategy
+
+**UX Testing Approach**: Enhanced demo mode with scripted scenarios for efficient
+terminal UX validation without external dependencies.
+
+- **Demo Scenarios**: `companion --demo --scenario <name>` for testing specific user journeys
+- **E2E Scripts**: Automated input/output validation using shell pipes and Vitest
+- **Programmatic Harness**: API-driven testing for CI environments (`tests/e2e/ux-test-harness.ts`)
+- **Animation Validation**: Timing and accessibility fallback testing for terminal UX
+
+This approach maintains the single-project architecture while enabling comprehensive
+UX testing across different terminal environments and usage patterns.
 
 ## Complexity Tracking
 

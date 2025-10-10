@@ -82,7 +82,7 @@ Coverage requirement
 
 The project has a coverage objective: the codebase SHOULD aim for at least
 90% line coverage. A coverage check script MUST be present and documented
- (for example `pnpm run coverage:check`), and CI MUST fail the build if coverage
+(for example `pnpm run coverage:check`), and CI MUST fail the build if coverage
 falls below the configured threshold for changed modules or the repo-wide gate.
 
 Rationale: Regression tests provide practical protection for existing behaviour
