@@ -19,7 +19,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
   - PASS: Clarifications resolved and documented in the spec (FR-006..FR-008).
 - [x] Requirements are testable and unambiguous
   - PASS: Most FRs are phrased as MUSTs with observable behaviours.
