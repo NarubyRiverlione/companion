@@ -1,6 +1,6 @@
 # Dependencies
 node_modules/
-pnpm-lock.yaml
+# pnpm-lock.yaml - Keep lockfile for reproducible builds in CI
 
 # Build outputs
 dist/
