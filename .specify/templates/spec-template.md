@@ -121,8 +121,8 @@ _Example of marking unclear requirements:_
 <!-- Coverage guidance: Specify required regression tests and the coverage
   expectations for this feature. The repository default gate is 90% line
   coverage; if feature-scoped thresholds are used, document the command to
-  check coverage (e.g., `npm run coverage:check -- --file=src/foo`).
+ check coverage (e.g., `pnpm run coverage:check -- --file=src/foo`).
 
 <!-- Test runner and API tests: The project uses Vitest for all test suites.
   If the feature exposes HTTP APIs, include `.http` files (convention:
-  `tests/http/*.http`) and document how CI will run them. -->
+ `tests/http/*.http`) and document how CI will run them. -->

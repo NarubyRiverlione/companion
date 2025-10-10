@@ -27,7 +27,7 @@ Validation results and notes:
 Follow-up actions (recommended):
 1. Provide `RATIFICATION_DATE` to finalize the constitution header.
 2. Initialize Node/TypeScript tooling (create `package.json`, `tsconfig.json`) and install dev dependencies (Vitest, ESLint, Prettier, coverage tool) so the coverage and lint gates can be enforced.
-3. Add CI job `coverage` to run `npm run coverage:check` and fail builds when coverage < 90%.
+3. Add CI job `coverage` to run `pnpm run coverage:check` and fail builds when coverage < 90%.
 4. Review `.specify/templates/commands/*.md` files and replace any agent-specific names or references if present.
 
 -->
@@ -82,7 +82,7 @@ Coverage requirement
 
 The project has a coverage objective: the codebase SHOULD aim for at least
 90% line coverage. A coverage check script MUST be present and documented
-(for example `npm run coverage:check`), and CI MUST fail the build if coverage
+ (for example `pnpm run coverage:check`), and CI MUST fail the build if coverage
 falls below the configured threshold for changed modules or the repo-wide gate.
 
 Rationale: Regression tests provide practical protection for existing behaviour
@@ -125,7 +125,7 @@ The repository adopts the following constraints and tooling standards:
   define API requests used by API tests. CI MUST include a step to execute
   these `.http` files and fail the build on API test failures.
 - Coverage: A coverage measurement and enforcement script MUST be present
-  (e.g., `npm run coverage:check`) and must use Vitest's coverage output or a
+  (e.g., `pnpm run coverage:check`) and must use Vitest's coverage output or a
   compatible reporter. The repository's CI MUST include a coverage gate that
   enforces a minimum of 90% (repo-wide) or a defined per-module threshold for
   changed modules.

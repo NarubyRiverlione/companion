@@ -21,8 +21,8 @@ description: "Task list template for feature implementation"
 
 <!-- Coverage guidance: Add tasks to run coverage measurement and enforce the
      coverage gate. Example tasks:
-     - TXXX: Add coverage script in package.json (e.g., `coverage:check`).
-     - TXXX: Ensure CI job `coverage` runs `npm run coverage:check` and fails
+  - TXXX: Add coverage script in package.json (e.g., `coverage:check`).
+  - TXXX: Ensure CI job `coverage` runs `pnpm run coverage:check` and fails
        when coverage < 90%.
 -->
 <!-- Vitest & API test guidance:
