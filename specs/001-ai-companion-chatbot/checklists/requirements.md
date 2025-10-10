@@ -40,12 +40,14 @@
 
 ## Feature Readiness
 
-- [ ] All functional requirements have clear acceptance criteria
-  - PASS: FR-006..FR-011 updated with acceptance criteria reflecting chosen
-    policies: retention until user deletion with per-entry control (FR-006);
-    open-web search by default with source citations (FR-007); single-user
-    local memory scoping (FR-008); selectable model backend with operator
-    startup parameter and default `ollama` (FR-011). See spec for details.
+ [x] All functional requirements have clear acceptance criteria
+  - PASS: FR-006..FR-012 updated with acceptance criteria reflecting chosen
+    policies and UX requirements: retention until user deletion with per-entry
+    control (FR-006); open-web search by default with source citations (FR-007);
+    single-user local memory scoping (FR-008); selectable model backend with
+    operator startup parameter and default `ollama` (FR-011); terminal demo
+    mode and thinking animation with accessibility fallback (FR-012). See
+    spec for details.
 - [x] User scenarios cover primary flows
   - PASS: Conversational flow, memory management, and offline behaviour are
     present and independently testable.
