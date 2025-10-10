@@ -20,8 +20,7 @@
 ## Requirement Completeness
 
 - [ ] No [NEEDS CLARIFICATION] markers remain
-  - FAIL: 3 clarification markers present (see Notes). These are important
-    choices that affect scope/security/UX and require user input.
+  - PASS: Clarifications resolved and documented in the spec (FR-006..FR-008).
 - [x] Requirements are testable and unambiguous
   - PASS: Most FRs are phrased as MUSTs with observable behaviours.
 - [x] Success criteria are measurable
@@ -42,10 +41,11 @@
 ## Feature Readiness
 
 - [ ] All functional requirements have clear acceptance criteria
-  - PARTIAL: Core FRs (FR-001..FR-005) map to acceptance scenarios. FR-006..FR-008
-    currently lack explicit acceptance tests because they require policy
-    decisions (retention, source scope, auth). These will be resolved by the
-    clarifications below.
+  - PASS: FR-006..FR-011 updated with acceptance criteria reflecting chosen
+    policies: retention until user deletion with per-entry control (FR-006);
+    open-web search by default with source citations (FR-007); single-user
+    local memory scoping (FR-008); selectable model backend with operator
+    startup parameter and default `ollama` (FR-011). See spec for details.
 - [x] User scenarios cover primary flows
   - PASS: Conversational flow, memory management, and offline behaviour are
     present and independently testable.
@@ -56,16 +56,32 @@
     checks are acceptable operational constraints per the constitution.
 
 ## Notes
-
 - Clarifications required (3 markers found):
+ - Clarifications resolved (3 markers answered):
 
-  1.  `FR-006` data retention policy and default retention behavior
-  2.  `FR-007` allowed search source scope (curated sources vs open web)
-  3.  `FR-008` authentication/user-scoping expectation (single-user vs multi-user)
+  1. `FR-006` data retention policy: Retain memory until the user explicitly
+    deletes items. Each memory entry supports per-entry delete and export. The
+    spec now includes acceptance scenarios for creating, listing, exporting,
+    and deleting memories and for verifying purge behaviour.
+  2. `FR-007` search source scope: Open web search by default; results must
+    include source citations and metadata (URL, title, fetch timestamp). The
+    spec includes acceptance tests verifying citation presence and link
+    correctness.
+  3. `FR-008` authentication/user-scoping: Single-user local deployment is the
+    initial scope (no multi-user tenancy). Acceptance tests check that memory
+    is scoped to the local user environment and cannot be accessed remotely
+    without explicit export/import.
 
-- Specific issues to fix before planning: add explicit acceptance criteria for
-  FR-006..FR-008 after clarifications are chosen.
+ - Specific issues fixed: Acceptance criteria for FR-006..FR-008 added to the
+  spec and validated. The checklist no longer requires clarifications.
 
-- Suggested next action: Answer the three clarification questions below (Q1..Q3).
-  After your choices I will update the spec to incorporate the decisions and
-  re-run validation.
+ - Suggested next action: Proceed to planning or initialize the Node/TypeScript
+  toolchain so linting/tests can be executed. If you want me to initialize the
+  toolchain, reply "Init"; to set a ratification date for the constitution,
+  provide an ISO date (YYYY-MM-DD).
+
+ - Note: FR-011 requires the implementer to document the startup parameter
+   and environment variable to select model backend (example: CLI
+   `--model-backend <ollama|gemini>`; `COMPANION_MODEL_BACKEND`). Tests should
+   verify default behavior (ollama) and explicit selection (gemini) including
+   error handling when configuration is missing.

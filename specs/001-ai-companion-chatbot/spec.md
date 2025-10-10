@@ -125,11 +125,40 @@ behaviour when possible.
 - **FR-005**: The system MUST present clear notices when live search is
   unavailable and fall back to cached or best-effort responses.
 - **FR-006**: The system MUST include privacy controls and a documented data
-  retention policy for long-term memory. [NEEDS CLARIFICATION: retention period policy and default retention behavior]
+  retention policy for long-term memory. Default retention behavior: memory
+  entries are retained until the user explicitly deletes them (infinite by
+  default). The system MUST provide per-entry controls to mark an entry as
+  permanent or to set an expiry timestamp.
+
+  - Acceptance criteria:
+    1. Users can delete individual memory entries via CLI and the entry is no
+       longer available in subsequent queries (tested across 100 trials).
+    2. Users can mark an entry as `permanent`; the system preserves such
+       entries unless explicitly deleted.
+    3. Users can set an expiry (ISO date) when creating/updating an entry and
+       the system purges expired entries on a configurable schedule.
+
 - **FR-007**: The system MUST restrict internet search sources according to
-  project policy (curated sources vs. open web). [NEEDS CLARIFICATION: allowed search source scope]
-- **FR-008**: The system MUST define user identity model for memory scoping
-  (single-user local vs. multi-user authenticated). [NEEDS CLARIFICATION: authentication/user-scoping expectation]
+  project policy. Default behavior: the assistant uses open web search by
+  default and must include source citations for all web-derived facts. The
+  system MUST allow operators to configure a curated list of preferred/vetted
+  sources which the ranking algorithm can boost.
+
+  - Acceptance criteria:
+    1. Web-derived answers include 1–3 source citations with URLs.
+    2. System configuration allows adding/removing curated sources and tests
+       demonstrate that curated sources are ranked higher when present.
+
+- **FR-008**: The system MUST define user identity model for memory scoping.
+  Default: single-user local deployment (memory scoped to local installation
+  / local user). The system MUST document the option to enable a multi-user
+  mode later; however, initial acceptance tests assume single-user scoping.
+
+  - Acceptance criteria:
+    1. Memory entries are scoped to the local installation and visible to the
+       local user only.
+    2. Documentation includes guidance on enabling multi-user mode and the
+       implications for auth and isolation.
 - **FR-009**: The project MUST include regression tests that anchor feature
   behaviour and enforce a coverage gate; test scripts and a documented
   coverage-checking command MUST be part of repository tooling as required by
@@ -137,6 +166,29 @@ behaviour when possible.
 - **FR-010**: If any HTTP APIs are provided (administration, metrics, or remote
   access), the implementer MUST include `.http` files to test them and document
   their location (convention: `tests/http/*.http`).
+
+- **FR-011**: The system MUST support multiple model backends and provide a
+  selectable startup parameter to choose the backend. Supported backends must
+  include `ollama` and `gemini`. The default backend MUST be `ollama` when no
+  selection is provided.
+
+  - Acceptance criteria:
+   1. Launching the companion with no explicit backend selection starts the
+     system using the `ollama` backend by default (verified in start-up
+     logs or a health command).
+   2. The companion accepts an explicit startup parameter (CLI flag or
+     equivalent) to select `gemini` and uses the Gemini API for inference
+     when requested. Switching back to `ollama` via the parameter uses the
+     Ollama backend.
+   3. When a backend that requires external credentials or services is
+     selected (e.g., Gemini), the system provides a clear, testable error
+     message when required configuration is missing; acceptance tests must
+     validate both successful startup (with mocked/available backend) and
+     graceful failure when configuration is absent.
+   4. The spec documents the startup parameter name and environment variable
+     (example: `--model-backend <ollama|gemini>`; environment variable
+     `COMPANION_MODEL_BACKEND` may be used to override defaults) as a
+     configurable operator-facing detail.
 
 ### Key Entities _(include if feature involves data)_
 
