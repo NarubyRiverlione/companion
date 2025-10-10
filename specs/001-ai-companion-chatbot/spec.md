@@ -35,6 +35,15 @@
 **Status**: Draft  
 **Input**: User description: "AI companion chatbot: Terminal-based conversation only; no speech-to-text nor text-to-speech; long-term memory; can search the internet for latest information."
 
+## Clarifications
+
+### Session 2025-10-10
+
+- Q: How should Gemini API credentials be provided? → A: A
+
+  (Recorded: Gemini API credentials will be provided via an environment
+  variable. See FR-011 acceptance criteria and Assumptions for details.)
+
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Conversational Q&A (Priority: P1)
@@ -189,6 +198,11 @@ behaviour when possible.
      (example: `--model-backend <ollama|gemini>`; environment variable
      `COMPANION_MODEL_BACKEND` may be used to override defaults) as a
      configurable operator-facing detail.
+  5. When `gemini` is selected, the system reads credentials from the
+    environment variable `COMPANION_GEMINI_API_KEY`. Acceptance tests must
+    validate behavior when the variable is present (successful calls with a
+    mocked Gemini client) and when absent (clear error message and non-zero
+    exit code).
 
 ### Key Entities _(include if feature involves data)_
 
@@ -225,6 +239,10 @@ behaviour when possible.
 - Search functionality uses standard web search or curated sources as agreed
   (see clarification question).
 - The system stores memory locally unless an external store is configured.
+
+- The system reads Gemini API credentials from `COMPANION_GEMINI_API_KEY` in
+  the environment when `gemini` backend is selected; CI and operator
+  environments must set this variable for Gemini integration tests.
 
 ```
 
